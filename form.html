@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Feedback Form</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(to right, #4facfe, #00f2fe);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+/* Form Card */
+.container {
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    width: 350px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    text-align: center;
+}
+
+h2 {
+    margin-bottom: 15px;
+}
+
+/* Inputs */
+input, textarea {
+    width: 90%;
+    padding: 10px;
+    margin: 8px 0;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+}
+
+/* Hover Highlight */
+.highlight {
+    border: 2px solid #007BFF;
+}
+
+/* Button */
+button {
+    background: #007BFF;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    margin-top: 10px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #0056b3;
+}
+</style>
+
+<script>
+function validateInput(event) {
+    let char = event.key;
+    if (!/^[a-zA-Z ]$/.test(char)) {
+        event.preventDefault();
+    }
+}
+
+function highlightField(element) {
+    element.classList.add("highlight");
+}
+
+function removeHighlight(element) {
+    element.classList.remove("highlight");
+}
+
+function submitForm() {
+    alert("✅ Feedback submitted successfully!");
+}
+</script>
+
+</head>
+
+<body>
+
+<div class="container">
+    <h2>Customer Feedback</h2>
+
+    <form>
+        <input type="text" placeholder="Enter your name"
+               onkeypress="validateInput(event)"
+               onmouseover="highlightField(this)"
+               onmouseout="removeHighlight(this)">
+
+        <textarea placeholder="Enter your feedback"
+                  onmouseover="highlightField(this)"
+                  onmouseout="removeHighlight(this)"></textarea>
+
+        <button type="button" ondblclick="submitForm()">
+            Submit
+        </button>
+    </form>
+</div>
+
+</body>
+</html>
